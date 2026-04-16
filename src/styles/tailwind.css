@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap');
+
+:root {
+  --color-canvas:     #fafaf9;
+  --color-stone:      #e7e5e4;
+  --color-stone-dark: #d6d3d1;
+  --color-navy:       #1e293b;
+  --color-navy-dark:  #0f172a;
+  --color-navy-light: #334155;
+  --color-coral:      #ea580c;
+  --color-coral-dark: #c2410c;
+  --color-coral-light: #fb923c;
+  --color-card:       #f5f5f4;
+  --color-ink:        #0c0a09;
+  --color-ink-light:  #44403c;
+  --color-muted:      #78716c;
+  --color-muted-light: #a8a29e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Typography ── */
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+/* ── Hero ── */
+.hero-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  color: #FFFFFF;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.7s,
+              transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.7s;
+}
+.hero-headline.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-sub {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 1.2s,
+              transform 1s cubic-bezier(0.16, 1, 0.3, 1) 1.2s;
+}
+.hero-sub.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Parallax split panels ── */
+.split-photo {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.35s; }
+.reveal-delay-4 { transition-delay: 0.5s; }
+
+/* ── Data panel numbers ── */
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 4vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-coral);
+  font-weight: 500;
+}
+
+/* ── Primary CTA button ── */
+.btn-primary {
+  background-color: var(--color-coral);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+.btn-primary:hover {
+  background-color: var(--color-coral-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.25);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ── Fixed CTA bar ── */
+.cta-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(250, 250, 249, 0.96);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(231, 229, 228, 0.8);
+  transform: translateY(100%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cta-bar.visible {
+  transform: translateY(0);
+}
+
+/* ── Form modal ── */
+.form-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.form-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.form-panel {
+  background: var(--color-canvas);
+  border-radius: 1.25rem;
+  transform: translateY(40px) scale(0.97);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.45s ease;
+  opacity: 0;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.form-overlay.open .form-panel {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* ── Input styles ── */
+.field {
+  background: #fff;
+  border: 1.5px solid rgba(120, 113, 108, 0.25);
+  border-radius: 0.625rem;
+  padding: 0.75rem 1rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  width: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+.field:focus {
+  border-color: var(--color-coral);
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+}
+.field::placeholder {
+  color: rgba(120, 113, 108, 0.5);
+}
+
+/* ── Step indicators ── */
+.step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(120, 113, 108, 0.25);
+  transition: background 0.3s ease;
+}
+.step-dot.active {
+  background: var(--color-coral);
+}
+
+/* ── Report card ── */
+.report-card {
+  background: var(--color-card);
+  border-radius: 1.25rem;
+  border: 1px solid rgba(231, 229, 228, 0.8);
+  overflow: hidden;
+}
+
+/* ── Credential strip ── */
+.credential-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(234, 88, 12, 0.08);
+  border: 1px solid rgba(234, 88, 12, 0.2);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-ink-light);
+}
+
+/* ── Divider rule ── */
+.meadow-rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(234, 88, 12, 0.25), transparent);
+}
+
+/* ── Photo overlay gradient ── */
+.photo-veil {
+  background: linear-gradient(
+    to right,
+    rgba(250, 250, 249, 0) 0%,
+    rgba(250, 250, 249, 0.06) 100%
+  );
+}
+
+/* ── Scrollbar (subtle) ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-canvas); }
+::-webkit-scrollbar-thumb { background: rgba(120, 113, 108, 0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(120, 113, 108, 0.5); }
